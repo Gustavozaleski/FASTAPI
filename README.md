@@ -18,7 +18,7 @@ A aplicação está sendo desenvolvida utilizando boas práticas de organizaçã
 - [x] Configuração do Dockerfile
 - [x] Configuração do Docker Compose
 - [ ] Implementação dos endpoints
-- [ ] Integração com banco de dados PostgreSQL
+- [x] Integração com banco de dados PostgreSQL(supabase)
 - [ ] Migrações com Alembic
 - [ ] Deploy da API na nuvem
 - [ ] Desenvolvimento da interface em Flutter
