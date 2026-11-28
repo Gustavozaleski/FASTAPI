@@ -1,3 +1,6 @@
+import os
+
+from dotenv import find_dotenv, load_dotenv
 from sqlalchemy import (
     Boolean,
     Column,
@@ -9,10 +12,12 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import declarative_base, relationship
 
-# from sqlalchemy_utils.types import ChoiceType
+load_dotenv(find_dotenv(".env"))
+
+DATABASE_URL = os.environ["DATABASE_URL"]
 
 # Criação de conexão com o banco de dados
-db = create_engine("sqlite:///banco.db")
+db = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 # Criação da base do banco de dados
 Base = declarative_base()
@@ -80,10 +85,10 @@ class itenspedido(Base):
                 ("GRANDE-FAMILIA","GRANDE-FAMILIA")}"""
 
     id = Column("id", Integer, primary_key=True, autoincrement=True)
-    quantidade = Column("Quantidade", Integer, nullable=False)
-    sabor = Column("Sabor", String)
-    tamanho = Column("Tamanho", String, nullable=False)
-    preco_unitario = Column("Preco unitario", Float, nullable=False)
+    quantidade = Column("quantidade", Integer, nullable=False)
+    sabor = Column("sabor", String)
+    tamanho = Column("tamanho", String, nullable=False)
+    preco_unitario = Column("Preco_unitario", Float, nullable=False)
     pedidos = Column("pedidos", ForeignKey("Pedidos.id"))
 
     def __init__(self, quantidade, sabor, tamanho, preco_unitario, pedidos):

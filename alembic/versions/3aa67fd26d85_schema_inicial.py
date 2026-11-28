@@ -1,8 +1,8 @@
-"""initial migration
+"""schema inicial
 
-Revision ID: 80714744dff6
+Revision ID: 3aa67fd26d85
 Revises: 
-Create Date: 2026-10-25 15:09:19.429674
+Create Date: 2026-11-28 16:38:13.194814
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '80714744dff6'
+revision: str = '3aa67fd26d85'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -40,10 +40,10 @@ def upgrade() -> None:
     )
     op.create_table('Itens',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('Quantidade', sa.Integer(), nullable=False),
-    sa.Column('Sabor', sa.String(), nullable=True),
-    sa.Column('Tamanho', sa.String(), nullable=False),
-    sa.Column('Preco unitario', sa.Float(), nullable=False),
+    sa.Column('quantidade', sa.Integer(), nullable=False),
+    sa.Column('sabor', sa.String(), nullable=True),
+    sa.Column('tamanho', sa.String(), nullable=False),
+    sa.Column('Preco_unitario', sa.Float(), nullable=False),
     sa.Column('pedidos', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['pedidos'], ['Pedidos.id'], ),
     sa.PrimaryKeyConstraint('id')
