@@ -1,6 +1,7 @@
 import os
+from pathlib import Path
 
-from dotenv import find_dotenv, load_dotenv
+from dotenv import load_dotenv
 from sqlalchemy import (
     Boolean,
     Column,
@@ -12,9 +13,14 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import declarative_base, relationship
 
-load_dotenv(find_dotenv(".env"))
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-DATABASE_URL = os.environ["DATABASE_URL"]
+env_file = BASE_DIR / ".env"
+
+load_dotenv(env_file)
+
+
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 # Criação de conexão com o banco de dados
 db = create_engine(DATABASE_URL, pool_pre_ping=True)
@@ -100,3 +106,4 @@ class itenspedido(Base):
 
 
 # Executa a criação dos metadados do seu banco (cria o banco de dados)
+print(DATABASE_URL)
