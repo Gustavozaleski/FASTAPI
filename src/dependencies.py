@@ -1,11 +1,11 @@
-from models import usuario, db
-from sqlalchemy.orm import Session
 from fastapi import Depends, HTTPException
-from schemas import Usuarioschema
-from sqlalchemy.orm import sessionmaker
-from jose import jwt,JWTError
-from Config import SECRET_KEY, ALGORITHM
+from jose import JWTError, jwt
+from sqlalchemy.orm import Session, sessionmaker
+
+from Config import ALGORITHM, SECRET_KEY
+from models import db, usuario
 from security import oauth2_schema
+
 
 def criar_sessao():
     try:

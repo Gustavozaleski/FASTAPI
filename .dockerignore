@@ -1,5 +1,5 @@
 # ADDED
-_data/
+_database/
 # scripts/
 Dockerfile*
 *compose*.yaml

@@ -1,12 +1,13 @@
+
 from pydantic import BaseModel, ConfigDict
-from typing import Optional
+
 
 class Usuarioschema(BaseModel):
     nome: str
     email: str
     senha: str
-    ativo: Optional[bool] = True
-    admin: Optional[bool] = False
+    ativo: bool | None = True
+    admin: bool | None = False
 
 
     model_config = ConfigDict(from_attributes=True)

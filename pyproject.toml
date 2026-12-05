@@ -12,7 +12,7 @@ dependencies = [
     "python-dotenv==1.1.0",
     "python-jose==3.4.0",
     "passlib==1.7.4",
-    "bcrypt==4.3.0",
+    "bcrypt==4.0.1",
     "python-multipart==0.0.20",
     "psycopg[binary]>=3.3.9",
     "psycopg2-binary>=2.9.13",
@@ -70,3 +70,9 @@ venvPath = "."
 addopts = "-s --color=yes --tb=short"
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
