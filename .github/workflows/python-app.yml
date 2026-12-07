@@ -35,4 +35,9 @@ jobs:
     
       
     - name: Test with pytest
+      env:
+        SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        ALGORITHM: ${{ secrets.ALGORITHM }}
+        ACESS_TOKEN_EXPIRE: ${{ secrets.ACESS_TOKEN_EXPIRE }}
+        REFRESH_TOKEN_EXPIRE: ${{ secrets.REFRESH_TOKEN_EXPIRE }}
       run: uv run pytest -v
