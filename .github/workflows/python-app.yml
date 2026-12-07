@@ -33,11 +33,10 @@ jobs:
     - name: Install dependencies
       run: uv sync --locked --all-groups
     
-      
     - name: Test with pytest
       env:
-        SECRET_KEY: ${{ secrets.SECRET_KEY }}
-        ALGORITHM: ${{ secrets.ALGORITHM }}
-        ACESS_TOKEN_EXPIRE: ${{ secrets.ACESS_TOKEN_EXPIRE }}
-        REFRESH_TOKEN_EXPIRE: ${{ secrets.REFRESH_TOKEN_EXPIRE }}
-      run: uv run pytest -v
+       SECRET_KEY: ${{ secrets.SECRET_KEY }}
+       ALGORITHM: ${{ secrets.ALGORITHM }}
+       ACCESS_TOKEN_EXPIRE: ${{ secrets.ACCESS_TOKEN_EXPIRE }}
+       REFRESH_TOKEN_EXPIRE: ${{ secrets.REFRESH_TOKEN_EXPIRE }}
+     run: uv run pytest -v
