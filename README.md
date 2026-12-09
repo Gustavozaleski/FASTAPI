@@ -20,7 +20,7 @@ A aplicação está sendo desenvolvida utilizando boas práticas de organizaçã
 - [x] Implementação dos endpoints
 - [x] Integração com banco de dados PostgreSQL(supabase)
 - [x] Migrações com Alembic
-- [ ] Deploy da API na nuvem
+- [x] Deploy da API na nuvem
 - [ ] Desenvolvimento da interface em Flutter
 - [ ] Integração entre frontend e backend
 
