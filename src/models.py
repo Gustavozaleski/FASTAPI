@@ -106,4 +106,3 @@ class itenspedido(Base):
 
 
 # Executa a criação dos metadados do seu banco (cria o banco de dados)
-print(DATABASE_URL)
