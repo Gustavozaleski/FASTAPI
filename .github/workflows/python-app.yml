@@ -33,3 +33,17 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --locked --all-groups
+
+      - name: build and push docker image
+        if: |
+          github.event_name == 'push' ||
+          (
+            github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository
+          )
+        uses: mr-smithers-excellent/docker-build-push@v7
+        with:
+          image: thezaleski/fastapi
+          registry: docker.io
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
