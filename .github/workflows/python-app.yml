@@ -45,9 +45,10 @@ jobs:
         with:
           image: thezaleski/fastapi
           registry: docker.io
+          addLatest: true
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
-
+          
       - name: Deploy to Render
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
