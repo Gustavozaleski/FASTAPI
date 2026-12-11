@@ -6,7 +6,7 @@ license = "MIT"
 authors = [{ name = "Gustavo Zaleski", email = "gustavozaleski440@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi==0.115.12",
+    "fastapi[standard]==0.115.12",
     "uvicorn==0.34.2",
     "SQLAlchemy==2.0.40",
     "python-dotenv==1.1.0",
@@ -17,6 +17,7 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "psycopg2-binary>=2.9.13",
     "alembic>=1.20.1",
+    "jinja2>=3.1.6",
 ]
 
 [project.urls]
