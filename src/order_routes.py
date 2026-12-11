@@ -11,11 +11,6 @@ order_router = APIRouter(
 )
 
 
-@order_router.get("/")
-async def pedidos():
-    return {"mensagem": "Você acessou a rota pedidos"}
-
-
 @order_router.post("/pedido")
 async def criar_pedido(
     pedido_schema: pedidoschema, session: Session = Depends(criar_sessao)
