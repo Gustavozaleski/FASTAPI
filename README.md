@@ -41,15 +41,16 @@ A aplicação está sendo desenvolvida utilizando boas práticas de organizaçã
 
 ```text
 .
-├── alembic/             # Migrações do banco de dados
+├── alembic/              # Migrações do banco de dados
 ├── database/             # Arquivos relacionados ao banco
 ├── src/                  # Código-fonte da aplicação
 │   └── my_package/       # Pacote principal
+│   └── template/         # Template de apresentação do projeto 
 ├── tests/                # Testes automatizados
 ├── Dockerfile            # Configuração da imagem Docker
-├── docker-compose.yml     # Configuração dos serviços
+├── docker-compose.yml    # Configuração dos serviços
 ├── pyproject.toml        # Configurações e dependências do projeto
-├── uv.lock              # Lockfile de dependências
+├── uv.lock               # Lockfile de dependências
 └── .dockerignore         # Arquivos excluídos do contexto Docker
 ```
 
