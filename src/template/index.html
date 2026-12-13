@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <title>API de Pizzaria — Projeto de portfólio</title>
     <meta
-      name="claude:search"
       content="Página de portfólio de uma API REST para pizzaria feita com Python e FastAPI, hospedada hoje no Render e com migração planejada para a AWS. Uma pizza animada monta as camadas da arquitetura, e a fatia que falta representa o app em Flutter. Inclui status em formato de cardápio, exemplos de requisição e comandos para rodar com Docker."
     />
     <meta
@@ -70,6 +69,8 @@
       html {
         scroll-behavior: smooth;
         scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
       *,
       *::before,
@@ -602,6 +603,43 @@
           flex-direction: column;
         }
       }
+
+      /* Celular em pé ou deitado: o header deixa de ficar grudado no topo,
+         para não ocupar a tela inteira e não esconder os títulos das seções */
+      @media (max-width: 640px), (max-height: 500px) {
+        header {
+          position: static;
+        }
+        html {
+          scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+        }
+      }
+      /* Celular em pé: logo e botão de tema na 1ª linha, links na 2ª */
+      @media (max-width: 640px) {
+        .bar {
+          gap: 0.25rem 1rem;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          gap: 0 1rem;
+        }
+        nav a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0;
+          font-size: 1rem;
+        }
+      }
+      /* Áreas seguras laterais (iPhone deitado, com notch) */
+      .bar,
+      main,
+      footer {
+        padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+      }
     </style>
     <script>
       document.documentElement.classList.add("js");
@@ -898,8 +936,8 @@
         </p>
         <div class="cmd">
           <pre id="c1">
-git clone &lt;https://github.com/Gustavozaleski/FASTAPI.git&gt;
-cd &lt;fastAPI&gt;</pre
+git clone https://github.com/Gustavozaleski/FASTAPI.git
+cd FASTAPI</pre
           >
           <button class="btn" type="button" data-copy="c1">Copiar</button>
         </div>
