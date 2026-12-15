@@ -133,6 +133,7 @@ Demos continuidade a parte de UX/UI na construção de personas e escolhendo o n
 - [x] Criação de persona
 - [ ] Wireframe 
 - [ ] Protótipo final
+- [x] Métodos do Desing thinking aplicados ao projeto
 
 ## 👨‍💻 Autor
 
