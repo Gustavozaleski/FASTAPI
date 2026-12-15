@@ -125,6 +125,18 @@ A arquitetura planejada prevê a separação entre backend e frontend:
 - [ ] Desenvolver interface mobile com Flutter
 - [ ] Integrar Flutter com a API
 
+
+## UX/UI  
+
+Demos continuidade a parte de UX/UI na construção de personas e escolhendo o nome da pizzaria que é bella massa.
+
+- [x] Criação de persona
+- [ ] Wireframe 
+- [ ] Protótipo final
+
 ## 👨‍💻 Autor
 
 Projeto desenvolvido para aprimorar conhecimentos em desenvolvimento backend, construção de APIs REST, arquitetura de software, containerização, banco de dados e deploy em nuvem.
+
+
+
